@@ -16,3 +16,13 @@ __pycache__/
 # OS files
 Thumbs.db
 desktop.ini
+
+Scripts/
+site-packages/
+pyvenv.cfg
+Include/
+Lib/
+assistant/build/
+assistant/dist/
+logs/
+assistant/screenshots/
