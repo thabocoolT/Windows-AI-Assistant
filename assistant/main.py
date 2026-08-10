@@ -12,16 +12,16 @@ from listener import listen
 from speaker import speak
 from commands import execute
 from wake_word import wait_for_wake_word
-from gui import NovaGUI
+from gui import SashaGUI
 
 app = QApplication(sys.argv)
-window = NovaGUI()
+window = SashaGUI()
 window.show()
 set_gui(window)
 
 def run_assistant():
-    speak("Nova online")
-    window.signals.update_text.emit("Nova online")
+    speak("Hi. How may I help you ?")
+    window.signals.update_text.emit("Hi. How may I help you ?")
 
     while True:
         window.signals.update_status.emit("Sleeping...")
@@ -35,8 +35,8 @@ def run_assistant():
         if not command:
             continue
 
-        if "nova" in command:
-            command = command.replace("nova", "").strip()
+        if "Sasha" in command:
+            command = command.replace("Sasha", "").strip()
 
         if not command:
             continue
@@ -76,14 +76,14 @@ def run_assistant():
         negative = ["no", "nope", "nothing", "that's all", "that is all", "no thanks", "nah"]
 
         if any(word in followup.lower() for word in negative):
-            speak("Okay, going back to sleep. Say Hey Nova when you need me")
+            speak("Okay, going back to sleep. Say Hey Sasha when you need me")
             window.signals.update_status.emit("Sleeping...")
             window.signals.update_text.emit("Sleeping...")
             continue
 
         # They said something else - treat it as a new command
-        if "nova" in followup:
-            followup = followup.replace("nova", "").strip()
+        if "Sasha" in followup:
+            followup = followup.replace("Sasha", "").strip()
 
         window.signals.update_text.emit(f"You: {followup}")
         window.signals.update_status.emit("Thinking...")

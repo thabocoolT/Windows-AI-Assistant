@@ -27,7 +27,7 @@ class Signals(QObject):
     close_app = Signal()
 
 
-class NovaGUI(QWidget):
+class SashaGUI(QWidget):
 
     def __init__(self):
 
@@ -71,7 +71,7 @@ class NovaGUI(QWidget):
 
         # Window settings
 
-        self.setWindowTitle("Nova")
+        self.setWindowTitle("Sasha")
 
         self.setFixedSize(
             320,
@@ -160,7 +160,7 @@ class NovaGUI(QWidget):
         # Main text
 
         self.text_label = QLabel(
-            "Nova"
+            "Sasha is ready to assist you."
         )
 
         self.text_label.setAlignment(

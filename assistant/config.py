@@ -1,9 +1,10 @@
-ASSISTANT_NAME="Nova"
+
+ASSISTANT_NAME="Sasha"
 
 VOICE_RATE=180
 
 GREETING=(
-    "Hello. I am Nova."
+    "Hello. I am Sasha."
 )
 
 DEVELOPER={

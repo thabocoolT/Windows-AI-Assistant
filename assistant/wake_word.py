@@ -3,7 +3,7 @@ from speaker import speak
 recognizer=sr.Recognizer()
 
 def wait_for_wake_word():
-    print("Waiting for wake word 'Hey Nova'...")
+    print("Waiting for wake word 'Hey Sasha'...")
     while True:
         with sr.Microphone() as source:
             recognizer.adjust_for_ambient_noise(source, duration=1)
@@ -11,7 +11,7 @@ def wait_for_wake_word():
                 audio=recognizer.listen(source, timeout=5, phrase_time_limit=3)
                 text=recognizer.recognize_google(audio).lower()
                 print(f"Heard: {text}")
-                if "hey nova" in text or "nova" in text or "nov" in text:
+                if "hey Sasha" in text or "sash" in text or "vix" in text:
                     speak("Yes, I am listening")
                     return
             except sr.WaitTimeoutError:

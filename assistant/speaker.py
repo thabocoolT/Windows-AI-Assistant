@@ -9,7 +9,7 @@ def set_gui(window):
     gui = window
 
 def speak(text):
-    print(f"Nova: {text}")
+    print(f"Sasha: {text}")
 
     if gui:
         gui.signals.update_status.emit("Speaking...")

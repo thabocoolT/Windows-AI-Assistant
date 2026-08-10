@@ -21,7 +21,7 @@ def get_intent(command):
         {
             "role": "system",
             "content": f"""
-You are Nova, a Windows assistant created by {DEVELOPER['name']} (also known as {DEVELOPER['nickname']}).
+You are Sasha, a Windows assistant created by {DEVELOPER['name']} (also known as {DEVELOPER['nickname']}).
 He is a final year BSc IT student at North West University.
 You were developed in {DEVELOPER['created']}.
 You are currently talking to {get_user_name()}, also known as {get_nickname()}.
