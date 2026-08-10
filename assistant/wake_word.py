@@ -11,7 +11,7 @@ def wait_for_wake_word():
                 audio=recognizer.listen(source, timeout=5, phrase_time_limit=3)
                 text=recognizer.recognize_google(audio).lower()
                 print(f"Heard: {text}")
-                if "hey Sasha" in text or "sash" in text or "vix" in text:
+                if "hey sasha" in text or "sash" in text or "sa shah" in text:
                     speak("Yes, I am listening")
                     return
             except sr.WaitTimeoutError:

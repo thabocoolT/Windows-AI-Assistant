@@ -35,8 +35,8 @@ def run_assistant():
         if not command:
             continue
 
-        if "Sasha" in command:
-            command = command.replace("Sasha", "").strip()
+        if "sasha" in command:
+            command = command.replace("sasha", "").strip()
 
         if not command:
             continue
@@ -82,8 +82,8 @@ def run_assistant():
             continue
 
         # They said something else - treat it as a new command
-        if "Sasha" in followup:
-            followup = followup.replace("Sasha", "").strip()
+        if "sasha" in followup:
+            followup = followup.replace("sasha", "").strip()
 
         window.signals.update_text.emit(f"You: {followup}")
         window.signals.update_status.emit("Thinking...")
@@ -92,7 +92,7 @@ def run_assistant():
 
         if should_close:
             window.signals.update_status.emit(
-                "Shutting donw..."
+                "Shutting down..."
             )
 
             window.signals.update_text.emit(
