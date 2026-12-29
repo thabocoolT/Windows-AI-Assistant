@@ -1,52 +1,59 @@
-&#x20;\<div align="center">
+ <div align="center">
 
-\<img src="assets/branding/sashai-logo.png" alt="SashAI — Your Intelligent Desktop Assistant" width="680">
+<img src="assets/branding/sashai-logo.png" alt="SashAI — Your Intelligent Desktop Assistant" width="680">
 
 # Windows AI Assistant
 
-### An AI-powered voice assistant for Windows.
+### Powered by SashAI
 
-**Powered by SashAI Intelligence**
+**An intelligent, voice-powered Windows desktop assistant.**
 
-\<br>
+<br>
 
-\<a href="[https://github.com/thabocoolT/Windows-AI-Assistant](https://github.com/thabocoolT/Windows-AI-Assistant)"> \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)" alt="Python"> \</a> \<img src="[https://img.shields.io/badge/Groq-LLM%20Integration-F55036?style=for-the-badge](https://img.shields.io/badge/Groq-LLM%20Integration-F55036?style=for-the-badge)" alt="Groq"> \<img src="[https://img.shields.io/badge/Llama%203.1-8B-7B42BC?style=for-the-badge](https://img.shields.io/badge/Llama%203.1-8B-7B42BC?style=for-the-badge)" alt="Llama 3.1"> \<img src="[https://img.shields.io/badge/PySide6-Desktop%20GUI-41CD52?style=for-the-badge&logo=qt&logoColor=white](https://img.shields.io/badge/PySide6-Desktop%20GUI-41CD52?style=for-the-badge&logo=qt&logoColor=white)" alt="PySide6">
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=for-the-badge" alt="Groq">
+<img src="https://img.shields.io/badge/Llama%203.1-8B%20Instant-7B42BC?style=for-the-badge" alt="Llama 3.1">
+<img src="https://img.shields.io/badge/PySide6-Desktop%20GUI-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="PySide6">
 
-\<br>
+<br><br>
 
-[Overview](#overview) · [Architecture](#architecture) · [Tech Stack](#technology-stack) · [Features](#implemented-features) · [Installation](#installation)
+[Architecture](#architecture) &nbsp;·&nbsp;
+[Technology Stack](#technology-stack) &nbsp;·&nbsp;
+[Features](#implemented-features) &nbsp;·&nbsp;
+[Installation](#installation) &nbsp;·&nbsp;
+[Roadmap](#roadmap)
 
-\</div>
+</div>
 
 ---
 
 ## Overview
 
-**Windows AI Assistant** is a Python-based intelligent desktop assistant powered by **SashAI**, an AI intelligence layer designed to understand natural language and interact with the Windows operating system.
+**Windows AI Assistant** is a Python-based desktop AI assistant powered by **SashAI**, an intelligence layer that combines Large Language Models, voice processing and Windows automation.
 
-Meet **Sasha** — a voice-driven assistant that combines Large Language Models (LLMs), speech processing and desktop automation to transform natural language instructions into executable computer tasks.
+Meet **Sasha** — an AI-powered assistant designed to understand natural language, interpret user requests and execute supported desktop operations.
 
-Unlike traditional rule-based voice assistants, SashAI uses Groq-hosted LLM inference to interpret user requests, classify intents and determine whether a request requires an executable action or a conversational response.
+Using Groq-hosted LLM inference, SashAI classifies user commands into structured intents, allowing the application to distinguish between executable actions and conversational requests.
 
-The project explores the engineering behind intelligent desktop agents, combining AI integration, voice interfaces, application automation and modular software architecture.
+The objective is to evolve the application into a modular, context-aware desktop AI agent capable of understanding, remembering and assisting with increasingly complex tasks.
 
 ## Architecture
 
-The current system separates voice processing, AI interpretation, command routing and desktop interaction.
+The application follows a modular processing pipeline connecting voice input, AI inference, intent classification and desktop execution.
 
 ```mermaid
 flowchart TD
     U(["User"])
 
     subgraph VOICE["VOICE INTERFACE"]
-        A["Microphone Input"]
+        A["Microphone"]
         B["Speech Recognition"]
         C["Wake Word Detection"]
         D["Command Listener"]
     end
 
-    subgraph AI["SASHAI INTELLIGENCE"]
-        E["AI Processing Layer"]
+    subgraph INTELLIGENCE["SASHAI INTELLIGENCE"]
+        E["AI Processing"]
         F["Groq API"]
         G["Llama 3.1 8B Instant"]
         H["Intent Classification"]
@@ -54,15 +61,15 @@ flowchart TD
 
     subgraph EXECUTION["COMMAND EXECUTION"]
         I{"Intent Router"}
-        J["Desktop Automation"]
-        K["Application Launcher"]
-        L["System Utilities"]
+        J["Application Launcher"]
+        K["System Automation"]
+        L["File & Web Utilities"]
         M["Conversational Response"]
     end
 
-    subgraph OUTPUT["USER INTERACTION"]
+    subgraph INTERFACE["USER INTERFACE"]
         N["Text-to-Speech"]
-        O["PySide6 Interface"]
+        O["PySide6 Desktop GUI"]
     end
 
     U --> A
@@ -87,96 +94,95 @@ flowchart TD
 
     N --> O
 
-    style AI fill:#172554,stroke:#38BDF8,color:#FFFFFF
+    style INTELLIGENCE fill:#172554,stroke:#38BDF8,color:#FFFFFF
     style VOICE fill:#172033,stroke:#0EA5E9,color:#FFFFFF
     style EXECUTION fill:#211A3B,stroke:#8B5CF6,color:#FFFFFF
-    style OUTPUT fill:#102D38,stroke:#22D3EE,color:#FFFFFF
+    style INTERFACE fill:#102D38,stroke:#22D3EE,color:#FFFFFF
 ```
 
 ### AI Processing Pipeline
 
-| Stage          | Responsibility                                            |
-| -------------- | --------------------------------------------------------- |
-| Input          | Capture and transcribe spoken commands                    |
-| Interpretation | Process natural language through the LLM                  |
-| Classification | Identify action intents or conversational requests        |
-| Routing        | Direct recognised intents to Python command handlers      |
-| Execution      | Interact with Windows applications and system utilities   |
-| Response       | Generate spoken feedback and update the desktop interface |
+| Stage                 | Description                                                     |
+| :-------------------- | :-------------------------------------------------------------- |
+| Voice Input           | Captures spoken commands through the microphone.                |
+| Speech Recognition    | Converts speech into text using Google Speech Recognition.      |
+| AI Inference          | Sends the recognised command to the Groq API.                   |
+| Intent Classification | Uses Llama 3.1 to identify actions or conversational requests.  |
+| Command Routing       | Maps structured intents to application-defined Python handlers. |
+| Execution             | Performs the supported Windows operation or utility.            |
+| Response              | Returns spoken feedback through the assistant interface.        |
 
-**AI implementation:** LLM-based inference, prompt engineering, structured JSON responses and intent-driven command execution.
+**Core AI concepts:** LLM inference, prompt engineering, natural language understanding, structured JSON output and intent-driven execution.
 
 ## Technology Stack
 
-The project combines AI inference, voice intelligence, Python application development and Windows automation.
+The technology stack is organised around four engineering domains.
 
 ### AI & Language Intelligence
 
-\<p>
-\<img src="[https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square](https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square)" alt="Groq">
-\<img src="[https://img.shields.io/badge/Llama%203.1-8B%20Instant-7B42BC?style=flat-square](https://img.shields.io/badge/Llama%203.1-8B%20Instant-7B42BC?style=flat-square)" alt="Llama">
-\<img src="[https://img.shields.io/badge/NLP-Intent%20Classification-2563EB?style=flat-square](https://img.shields.io/badge/NLP-Intent%20Classification-2563EB?style=flat-square)" alt="NLP">
-\<img src="[https://img.shields.io/badge/Prompt%20Engineering-Implemented-0EA5E9?style=flat-square](https://img.shields.io/badge/Prompt%20Engineering-Implemented-0EA5E9?style=flat-square)" alt="Prompt Engineering">
-\<img src="[https://img.shields.io/badge/JSON-Structured%20Responses-000000?style=flat-square&logo=json&logoColor=white](https://img.shields.io/badge/JSON-Structured%20Responses-000000?style=flat-square&logo=json&logoColor=white)" alt="JSON">
-\</p>
+<p>
+<img src="https://img.shields.io/badge/Groq-LLM%20Inference-F55036?style=flat-square" alt="Groq">
+<img src="https://img.shields.io/badge/Llama%203.1-8B%20Instant-7B42BC?style=flat-square" alt="Llama 3.1">
+<img src="https://img.shields.io/badge/NLP-Intent%20Classification-2563EB?style=flat-square" alt="Natural Language Processing">
+<img src="https://img.shields.io/badge/Prompt%20Engineering-AI%20Processing-0EA5E9?style=flat-square" alt="Prompt Engineering">
+<img src="https://img.shields.io/badge/JSON-Structured%20Output-000000?style=flat-square&logo=json&logoColor=white" alt="JSON">
+</p>
 
-### Voice Processing
+### Voice & Audio Processing
 
-\<p>
-\<img src="[https://img.shields.io/badge/SpeechRecognition-Speech%20to%20Text-2563EB?style=flat-square](https://img.shields.io/badge/SpeechRecognition-Speech%20to%20Text-2563EB?style=flat-square)" alt="SpeechRecognition">
-\<img src="[https://img.shields.io/badge/Google%20Speech-Recognition-4285F4?style=flat-square&logo=google&logoColor=white](https://img.shields.io/badge/Google%20Speech-Recognition-4285F4?style=flat-square&logo=google&logoColor=white)" alt="Google Speech">
-\<img src="[https://img.shields.io/badge/pyttsx3-Text%20to%20Speech-0891B2?style=flat-square](https://img.shields.io/badge/pyttsx3-Text%20to%20Speech-0891B2?style=flat-square)" alt="pyttsx3">
-\<img src="[https://img.shields.io/badge/PyAudio-Audio%20Input-0E7490?style=flat-square](https://img.shields.io/badge/PyAudio-Audio%20Input-0E7490?style=flat-square)" alt="PyAudio">
-\</p>
+<p>
+<img src="https://img.shields.io/badge/SpeechRecognition-Speech%20to%20Text-2563EB?style=flat-square" alt="SpeechRecognition">
+<img src="https://img.shields.io/badge/Google%20Speech-Recognition-4285F4?style=flat-square&logo=google&logoColor=white" alt="Google Speech Recognition">
+<img src="https://img.shields.io/badge/pyttsx3-Text%20to%20Speech-0891B2?style=flat-square" alt="pyttsx3">
+<img src="https://img.shields.io/badge/PyAudio-Audio%20Input-0E7490?style=flat-square" alt="PyAudio">
+</p>
 
 ### Desktop Development & Automation
 
-\<p>
-\<img src="[https://img.shields.io/badge/Python-Core%20Language-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-Core%20Language-3776AB?style=flat-square&logo=python&logoColor=white)" alt="Python">
-\<img src="[https://img.shields.io/badge/PySide6-Desktop%20Interface-41CD52?style=flat-square&logo=qt&logoColor=white](https://img.shields.io/badge/PySide6-Desktop%20Interface-41CD52?style=flat-square&logo=qt&logoColor=white)" alt="PySide6">
-\<img src="[https://img.shields.io/badge/PyAutoGUI-Desktop%20Automation-6D28D9?style=flat-square](https://img.shields.io/badge/PyAutoGUI-Desktop%20Automation-6D28D9?style=flat-square)" alt="PyAutoGUI">
-\<img src="[https://img.shields.io/badge/PyCAW-Windows%20Audio-334155?style=flat-square](https://img.shields.io/badge/PyCAW-Windows%20Audio-334155?style=flat-square)" alt="PyCAW">
-\<img src="[https://img.shields.io/badge/comtypes-Windows%20COM-475569?style=flat-square](https://img.shields.io/badge/comtypes-Windows%20COM-475569?style=flat-square)" alt="comtypes">
-\</p>
+<p>
+<img src="https://img.shields.io/badge/Python-Core%20Language-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/PySide6-Desktop%20Interface-41CD52?style=flat-square&logo=qt&logoColor=white" alt="PySide6">
+<img src="https://img.shields.io/badge/PyAutoGUI-Desktop%20Automation-6D28D9?style=flat-square" alt="PyAutoGUI">
+<img src="https://img.shields.io/badge/PyCAW-Windows%20Audio-334155?style=flat-square" alt="PyCAW">
+<img src="https://img.shields.io/badge/comtypes-Windows%20COM-475569?style=flat-square" alt="comtypes">
+</p>
 
-### Development Tools
+### Development & Configuration
 
-\<p>
-\<img src="[https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square&logo=git&logoColor=white](https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square&logo=git&logoColor=white)" alt="Git">
-\<img src="[https://img.shields.io/badge/GitHub-Source%20Management-181717?style=flat-square&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Source%20Management-181717?style=flat-square&logo=github&logoColor=white)" alt="GitHub">
-\<img src="[https://img.shields.io/badge/VS%20Code-Development-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white](https://img.shields.io/badge/VS%20Code-Development-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)" alt="VS Code">
-\<img src="[https://img.shields.io/badge/python--dotenv-Configuration-3776AB?style=flat-square](https://img.shields.io/badge/python--dotenv-Configuration-3776AB?style=flat-square)" alt="python-dotenv">
-\</p>
+<p>
+<img src="https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
+<img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub">
+<img src="https://img.shields.io/badge/VS%20Code-IDE-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white" alt="VS Code">
+<img src="https://img.shields.io/badge/python--dotenv-Environment%20Configuration-3776AB?style=flat-square" alt="python-dotenv">
+</p>
 
 ## Implemented Features
 
-| Capability                  | Implementation                            |
-| --------------------------- | ----------------------------------------- |
-| Voice interaction           | Speech recognition and spoken responses   |
-| Wake-word activation        | Sasha wake phrase recognition             |
-| AI intelligence             | Groq-powered LLM inference                |
-| Natural language processing | AI-based intent classification            |
-| Conversational AI           | Contextual responses using an LLM         |
-| Command execution           | Intent-based Python command routing       |
-| Application control         | Launch configured Windows applications    |
-| System automation           | Volume control, locking and screenshots   |
-| Web interaction             | Google and YouTube searches               |
-| File interaction            | Read supported local text files           |
-| Desktop interface           | Animated PySide6 floating assistant       |
-| Follow-up interaction       | Additional commands within an interaction |
-| Conversation context        | Limited in-session message history        |
+| Feature                  | Description                                                       |
+| :----------------------- | :---------------------------------------------------------------- |
+| Voice Interaction        | Speech recognition and spoken responses.                          |
+| Wake-Word Detection      | Activates the assistant through the configured Sasha wake phrase. |
+| AI Intent Classification | Interprets natural language using Groq and Llama 3.1.             |
+| Conversational AI        | Generates responses to general user questions.                    |
+| Application Launching    | Opens configured Windows applications.                            |
+| System Automation        | Controls volume, locks Windows and captures screenshots.          |
+| Web Search               | Performs Google and YouTube searches.                             |
+| File Reading             | Reads supported local text files.                                 |
+| Floating GUI             | Animated desktop interface developed with PySide6.                |
+| Follow-up Commands       | Supports additional commands during an interaction.               |
+| Conversation Context     | Maintains a limited in-session conversation history.              |
 
 ## Application Interface
 
-The assistant runs through a floating PySide6 interface, providing visual feedback during voice interactions.
+The assistant operates through a floating desktop interface that displays its current interaction state.
 
-\<div align="center">
+<div align="center">
 
-\<img src="screenshots/screenshot_20260810_205810.png" alt="Windows AI Assistant desktop interface" width="720">
+<img src="screenshots/screenshot_20260810_205810.png" alt="Sasha floating desktop interface" width="720">
 
-**Sasha — Windows AI Assistant**
+_Windows AI Assistant — Sasha desktop interface_
 
-\</div>
+</div>
 
 ## Repository Structure
 
@@ -194,31 +200,36 @@ Windows-AI-Assistant/
 │   ├── wake_word.py
 │   ├── memory.py
 │   ├── persistent_memory.py
+│   ├── logger.py
 │   │
 │   ├── data/
 │   │   └── apps.json
 │   │
 │   └── modules/
+│       ├── datetime_utils.py
 │       ├── file_reader.py
 │       ├── open_app.py
 │       ├── search.py
-│       └── system_control.py
+│       ├── system_control.py
+│       └── utilities.py
 │
 ├── screenshots/
+│
 ├── assets/
 │   └── branding/
 │       └── sashai-logo.png
 │
 ├── requirements.txt
 ├── .gitignore
+├── .gitattributes
 └── README.md
 ```
 
 ## Installation
 
-### Prerequisites
+### Requirements
 
-- Windows 10/11
+- Windows 10 or Windows 11
 - Python 3.10+
 - Microphone and audio output
 - Internet connection
@@ -232,7 +243,7 @@ git clone https://github.com/thabocoolT/Windows-AI-Assistant.git
 cd Windows-AI-Assistant
 ```
 
-### 2. Set up the environment
+### 2. Create a virtual environment
 
 ```powershell
 python -m venv venv
@@ -242,25 +253,27 @@ python -m venv venv
 
 ### 3. Install dependencies
 
+Install the application dependencies:
+
 ```powershell
+python -m pip install --upgrade pip
+
 pip install -r requirements.txt
-
-pip install groq python-dotenv PySide6 PyAutoGUI pycaw comtypes
 ```
-
-_Note: The current requirements.txt does not yet include all runtime dependencies. PyAudio may also require additional Windows installation steps._
 
 ### 4. Configure the Groq API
 
-Create a `.env` file inside the `assistant/` directory:
+Create a `.env` file inside the `assistant/` directory.
 
 ```env
-GROQ_API_KEY=your_api_key_here
+GROQ_API_KEY=your_groq_api_key
 ```
 
-Obtain an API key from [Groq Console](https://console.groq.com/).
+Obtain your API key from the [Groq Developer Console](https://console.groq.com/).
 
-### 5. Launch Sasha
+**Security:** Never commit your `.env` file or expose your API credentials publicly.
+
+### 5. Run the application
 
 ```powershell
 cd assistant
@@ -268,47 +281,46 @@ cd assistant
 python main.py
 ```
 
-Activate the assistant using its configured wake phrase:
+Once the application starts, activate the assistant using:
 
 **"Hey Sasha"**
 
-## Engineering Focus & Roadmap
+## Roadmap
 
-SashAI is being developed towards a modular, context-aware AI desktop agent.
+The next development stages focus on transforming the existing assistant into a more capable AI desktop agent.
 
-| Development Area   | Objective                                           | Status      |
-| ------------------ | --------------------------------------------------- | ----------- |
-| Voice assistant    | Voice input, speech output and commands             | Implemented |
-| LLM integration    | AI inference and intent classification              | Implemented |
-| Desktop automation | Windows application and system interaction          | Implemented |
-| Architecture       | Modular, maintainable system design                 | Planned     |
-| Persistent memory  | Structured long-term memory using SQLite            | Planned     |
-| Knowledge engine   | Embeddings and Retrieval-Augmented Generation (RAG) | Planned     |
-| AI agent           | Multi-step planning and controlled tool execution   | Planned     |
-| Machine learning   | Data preparation, model training and evaluation     | Planned     |
-| Voice intelligence | Improved wake-word and speech processing            | Planned     |
-| Desktop experience | Enhanced graphical interface                        | Planned     |
+| Development Area   | Planned Capability                                 |
+| :----------------- | :------------------------------------------------- |
+| Architecture       | Improved modularity and separation of concerns     |
+| Persistent Memory  | Reliable long-term memory using SQLite             |
+| Knowledge Engine   | Document indexing, embeddings and RAG              |
+| AI Agent           | Multi-step planning and controlled tool execution  |
+| Machine Learning   | Data preparation, model training and evaluation    |
+| Voice Intelligence | Improved wake-word detection and speech processing |
+| Desktop Experience | Enhanced graphical interface and interaction       |
 
-## Security
+_Roadmap items are planned capabilities, not implemented features._
 
-- API credentials are stored in environment variables.
-- Sensitive environment files are excluded through `.gitignore`.
-- AI-generated responses are interpreted through application-defined command handlers.
-- Operating system operations should remain restricted to explicitly supported functionality.
-- External speech recognition and LLM services require network connectivity and may process user-provided information.
+## Security & Privacy
 
-**The application does not currently provide a complete offline or privacy-isolated execution environment.**
+- API credentials are configured through environment variables.
+- Environment files are excluded from version control.
+- AI-generated intents are handled through application-defined Python functions rather than arbitrary command execution.
+- System-level operations should remain restricted to explicitly supported actions.
+- Voice recognition and AI inference currently depend on external services.
+
+**Note:** The current implementation is not fully offline. Speech recognition and AI requests may involve processing through third-party services.
 
 ---
 
-\<div align="center">
+<div align="center">
 
-\<img src="assets/branding/sashai-logo.png" alt="SashAI" width="320">
+<img src="assets/branding/sashai-logo.png" alt="SashAI" width="300">
 
 ### Windows AI Assistant — Powered by SashAI
 
 **YOUR INTELLIGENT DESKTOP ASSISTANT.**
 
-[Repository](https://github.com/thabocoolT/Windows-AI-Assistant) · [Issues](https://github.com/thabocoolT/Windows-AI-Assistant/issues)
+[GitHub Repository](https://github.com/thabocoolT/Windows-AI-Assistant) &nbsp;·&nbsp; [Report an Issue](https://github.com/thabocoolT/Windows-AI-Assistant/issues)
 
-\</div>
+</div>
